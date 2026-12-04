@@ -374,7 +374,7 @@ const job = (title, org, where, dates, bullets) => `<div class="rjob"><div class
 const RESUME = [
   ['Professional experience', [
     job('AI Developer', 'Digital Dada Consulting', 'New York, US (Remote)', 'May 2026 to Present', [
-      'Replaced a manual outbound sales workflow with an autonomous system: Vapi voice agents place TCPA-compliant calls, book appointments mid-call and classify lead sentiment with an LLM, producing 100+ enriched B2B leads a day.',
+      'Built an outbound sales funnel on n8n, GoHighLevel and Vapi: Apollo sourcing and enrichment, OpenAI email hooks and reply sentiment routing, and a TCPA gate that sends voicemail drops and SMS booking links only to leads who engaged first; verified at handover with 25 leads sourced and 23 CRM contacts created.',
       'Migrated 43 Airtable nodes across 14 production n8n workflows to Supabase with zero downtime, stabilizing the executions behind the client\'s automated email, SMS and voice interactions.',
       'Built and launched Relentless, an SMS-first AI coaching platform for US founders, on Next.js, Supabase and Python/FastAPI, with a model router across GPT-4, Claude and Gemini and RAG retrieval on pgvector.']),
     job('Lead Application Developer (Freelance)', 'Exotic Lobby', 'Dubai, UAE (Remote)', 'Apr 2026 to Present', [

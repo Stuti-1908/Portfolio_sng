@@ -65,16 +65,16 @@ export const mockups = {
 
   'voice-agent': () => `<div class="mk stack-layout">
     <div class="callcard" style="width:300px">
-      <div class="av">${ic('bot')}</div><b>AI Sales Agent</b><small>Outbound · Live call 01:47</small>
+      <div class="av">${ic('bot')}</div><b>Sales Funnel</b><small>Lead · Replied to email 2</small>
       <div class="wave"></div>
       <div class="transcript">
-        <p><b>AI</b>Would Thursday at 3 PM work for a 20-minute walkthrough?</p>
-        <p><b>LEAD</b>Thursday works, yes.</p>
-        <p><b>SENTIMENT</b>Positive · high intent</p>
+        <p><b>REPLY</b>Sounds useful. How does it work?</p>
+        <p><b>TCPA GATE</b>Passed · engaged, 24h+</p>
+        <p><b>OPENAI</b>Positive · emails stopped</p>
       </div>
-      <div class="booked">${ic('check')} Meeting booked on the calendar during the call</div>
+      <div class="booked">${ic('check')} Gate passed: voicemail dropped, SMS booking link sent</div>
     </div>
-    <div class="stack-col">${fcard('Leads enriched / day', '100+', 'LLM scored')}${fcard('Compliance', 'TCPA', 'consent-aware dialing')}${fcard('Booking', 'Mid-call', 'no human handoff')}</div>
+    <div class="stack-col">${fcard('Leads sourced', '25', 'handover test')}${fcard('Compliance', 'TCPA', 'engaged-only gate')}${fcard('Booking', 'SMS link', 'lead books themselves')}</div>
   </div>`,
 
   'welfare-hr': () => win('hr-automation / blueprint', `<div class="pipeline">
