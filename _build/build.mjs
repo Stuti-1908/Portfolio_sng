@@ -371,50 +371,52 @@ const contact = () => layout({
 // ================= RESUME =================
 // Content mirrors assets/Stuti_Gohil_AI_Engineer.pdf (resume v2).
 const job = (title, org, where, dates, bullets) => `<div class="rjob"><div class="rjob-h"><b>${title}</b> | ${org}, ${where}<span>${dates}</span></div><ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`;
+const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 const RESUME = [
+  ['Professional summary', `<p>2026 B.Tech ICT graduate (CPI 8.89) building production AI systems: LLM agents with tool calling and structured outputs, RAG on pgvector and Qdrant, voice agents on Vapi, and workflow automation, shipped full stack on Python, FastAPI, TypeScript and Next.js. Delivered AI products for clients in the US, UAE and Europe, from first prototype to production.</p>`],
   ['Professional experience', [
+    job('Freelance Full Stack and AI Developer', 'Life Coaching Client', 'Remote', 'Dec 2026 to Present', [
+      'Freelance AI app for a life coaching client, on Next.js and Supabase.']),
     job('AI Developer', 'Digital Dada Consulting', 'New York, US (Remote)', 'May 2026 to Present', [
-      'Built an outbound sales funnel on n8n, GoHighLevel and Vapi: Apollo sourcing and enrichment, OpenAI email hooks and reply sentiment routing, and a TCPA gate that sends voicemail drops and SMS booking links only to leads who engaged first; verified at handover with 25 leads sourced and 23 CRM contacts created.',
-      'Migrated 43 Airtable nodes across 14 production n8n workflows to Supabase with zero downtime, stabilizing the executions behind the client\'s automated email, SMS and voice interactions.',
-      'Built and launched Relentless, an SMS-first AI coaching platform for US founders, on Next.js, Supabase and Python/FastAPI, with a model router across GPT-4, Claude and Gemini and RAG retrieval on pgvector.']),
+      'Built Relentless, an SMS-first AI executive coaching service for US founders on n8n, Claude and Twilio: stage-aware morning briefings over SMS and a 0 to 100 scoring engine moved out of n8n into Node.js modules covered by 51 tests.',
+      'Built an outbound sales funnel on n8n, GoHighLevel and Vapi: Apollo sourcing, OpenAI email hooks and reply sentiment routing, and a TCPA gate limiting voicemail drops and SMS booking links to engaged leads, proven at handover with 25 leads sourced and 23 CRM contacts created.',
+      'Delivered DocuChase AI for a US accounting firm, escalating missing tax documents from email to SMS to voice to a human task, and parsed 260 Word checklists into 1,501 items, matched one for one by a Python reference parser.',
+      'Built Cleaning Admin, a three-role job marketplace on Next.js 15 with live Server-Sent Events feeds and a cross-process lock so the first contractor to accept a job wins.']),
     job('Lead Application Developer (Freelance)', 'Exotic Lobby', 'Dubai, UAE (Remote)', 'Apr 2026 to Present', [
-      'Built and shipped, as sole developer, the Exotic Lobby iOS/Android app (live on Google Play and the App Store), the public website and the admin web platform for a private hypercar network across Europe, the Middle East and the US, on React Native, TypeScript and Supabase.',
-      'Delivered real-time location tracking, convoy chat, Mapbox maps, events, garage inventories and service booking with Supabase Edge Functions and WebSocket, secured by PostgreSQL row-level security.',
-      'Cut media payload 80% (68MB to 14MB) by migrating 73 assets off a failing third-party CDN to Supabase, resolving international access failures; built role-based admin dashboards for community leaders and admins.']),
-    job('AI Consultant and Trainer (Contract)', 'Private Clients', 'Europe / Dubai, UAE (Remote)', 'Mar 2026 to Aug 2026', [
-      'Designed and deployed a local-first multi-agent system for a European film director: 1 orchestrator and 10 sub-agents on n8n, Docker and Ollama, with a single intent router and per-agent least-privilege tool access; trained the client to run it independently.',
-      'Broke a Dubai welfare group\'s HR operations (screening, scheduling, onboarding) into automation blueprints with human approval on every decision, and taught the team to build custom automations on top of their CRM.']),
+      `Links: ${ext('https://www.exoticlobby.com/', 'exoticlobby.com')} | ${ext('https://apps.apple.com/us/app/exotic-lobby/id6786220820', 'App Store')} | ${ext('https://play.google.com/store/apps/details?id=com.exoticlobby.app', 'Google Play')}`,
+      'Built and shipped, as sole developer, the iOS and Android app, public website and admin platform for a private hypercar network across Europe, the Middle East and the US, on React Native, TypeScript and Supabase.',
+      'Delivered live location tracking, convoy chat, Mapbox maps and events with Supabase Edge Functions and WebSocket, secured by row-level security; cut media payload by 80% (68MB to 14MB) by moving 73 assets off a failing CDN.']),
+    job('AI Consultant and Trainer (Contract)', 'Private Clients', 'Europe and Dubai, UAE (Remote)', 'Mar 2026 to Aug 2026', [
+      'Designed and deployed a local-first multi-agent system for a European film director: 1 orchestrator and 10 sub-agents on n8n, Docker and Ollama, with a single intent router and least-privilege tool access per agent; trained the client to run it independently.',
+      'Mapped a Dubai welfare group\'s HR operations (screening, scheduling, onboarding) into automation blueprints with human approval on every decision, and trained the team to build on their CRM.']),
     job('AI Developer Intern', 'SporTech Innovation Lab', 'Pune, India (Remote)', 'Jan 2026 to Jul 2026', [
-      'Delivered the LevelUp Northeast 2026 (CII/IDGS) registration portal on Next.js, React and TailwindCSS, deployed to Vercel and Azure Container Apps, serving 5,000+ users on launch day with zero data corruption.',
-      'Built a fault-tolerant Node.js CSV ingestion engine with concurrency control, dry-run validation before any write, malformed-row recovery and deterministic 64-bit certificate IDs.',
-      'Designed a two-tier RAG answering in under 500ms (PostgreSQL tsvector and pgvector HNSW with Redis cache) with a deep-RAG fallback on FastAPI, Qdrant and Gemini; delivered in Scrum with Jira and Confluence.']),
+      `Delivered the ${ext('https://levelupnortheast.in/', 'LevelUp Northeast 2026')} (CII and IDGS) registration portal on Next.js, React and TailwindCSS, deployed to Vercel and Azure Container Apps, serving 5,000+ users on launch day with zero data corruption.`,
+      'Designed a two-tier RAG with a sub-500ms fast path (PostgreSQL tsvector and pgvector HNSW with a Redis cache) and a deep-RAG fallback on FastAPI, Qdrant and Gemini; delivered in Scrum with Jira and Confluence.']),
     job('Software Developer Intern', 'Infosoft LLC', 'Colorado Springs, US (Remote)', 'May 2025 to Jul 2025', [
-      'Created Selvenza, a CI/CD-ready tool that detects and heals UI selector drift in React/Vite through DOM snapshot diffing and automated test refactoring, saving 40+ QA hours per release.',
-      'Built the Node.js backend and REST APIs for test orchestration, reporting and GitHub Actions integration, with Docker test environments, in bi-weekly Agile sprints.']),
+      'Created Selvenza, a CI/CD-ready tool that detects and heals UI selector drift in React and Vite apps through DOM snapshot diffing and automated test refactoring, saving 40+ QA hours per release.']),
   ].join('')],
-  ['Live projects', `<ul class="rproj">
-      <li><b>YourInboxHero</b>: recently launched platform that recovers late invoice payments for small businesses by escalating reminders from email to SMS to voice until paid; sole developer, 109+ automated tests gating every deploy, signature-verified Stripe webhooks, zero-loss SQLite to PostgreSQL migration.</li>
-      <li><b>SOPBot + WorkflowIQ</b>: built at Digital Dada; an LLM pipeline with schema-bound output turns a phone call into a structured SOP in Google Docs, and WorkflowIQ ranks processes by impact and time saved so the highest-ROI workflow is automated first.</li>
-      <li><b>InvoiceChaser</b>: invoice-collections agent for SMBs (first market UAE) with a public interactive demo, chasing overdue payments over email, SMS, WhatsApp and voice with English/Arabic templates; deterministic state machine, due-date policy engine, strict-schema reply reader, quiet hours, auto-stop on payment, day-30 human handover and an append-only audit log across four autonomy tiers.</li>
-      <li><b>A Square Merch</b>: self-initiated merchandise storefront, designed and deployed end to end on Vercel.</li></ul>`],
+  ['Projects', `<ul class="rproj">
+      <li><b>YourInboxHero</b> (${ext('https://www.yourinboxhero.com/', 'yourinboxhero.com')}): FastAPI and PostgreSQL SaaS chasing late invoices and missing documents for small businesses from email to SMS to voice, with legal guardrails enforced in the database, signature-verified Stripe webhooks, a zero-loss SQLite to PostgreSQL migration and 360+ automated pytest tests in CI.</li>
+      <li><b>InvoiceChaser</b> (${ext('https://invoicechaser-six.vercel.app/', 'invoicechaser-six.vercel.app')}): AI collections agent for SMBs (first market UAE) chasing overdue invoices over email, SMS, WhatsApp and voice: deterministic state machine, due-date policy engine, schema-parsed reply reader, quiet hours, auto-stop on payment, day-30 human handover and an append-only audit log; English and Arabic, with a public interactive demo.</li>
+      <li><b>SOPBot + WorkflowIQ</b> (${ext('https://thesopbot.com/', 'thesopbot.com')}): a phone call to a Vapi voice agent becomes a structured SOP in Google Docs through a 40-node n8n pipeline with Claude extraction to a fixed JSON schema, idempotent webhooks and a quality gate; WorkflowIQ ranks what to automate first.</li></ul>`],
   ['Technical skills', `<dl class="rskills">
       <dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL</dd>
-      <dt>AI and LLM</dt><dd>OpenAI GPT-4, Anthropic Claude, Google Gemini, Ollama, LangChain, LangGraph, CrewAI, RAG, prompt engineering, tool calling, structured outputs, multi-agent systems, intent routing, human-in-the-loop, Vapi, Whisper, ElevenLabs</dd>
-      <dt>Full-Stack</dt><dd>FastAPI, Node.js, Next.js, React, React Native, TailwindCSS, PostgreSQL, Supabase, pgvector, Qdrant, Redis, MongoDB, Prisma, REST APIs, GraphQL, webhooks</dd>
-      <dt>Automation and Integrations</dt><dd>n8n, Make, Zapier, Twilio, Stripe, GoHighLevel, Mapbox, CRM automation, email, SMS, WhatsApp and voice channels</dd>
-      <dt>DevOps and Ways of Working</dt><dd>Docker, GitHub Actions, CI/CD, Vercel, AWS, Azure Container Apps, Playwright, automated testing, Agile/Scrum, Jira, Confluence</dd></dl>`],
-  ['Education', `<div class="rjob"><div class="rjob-h"><b>B.Tech, Information and Communication Technology, CPI 8.89/10</b> | Pandit Deendayal Energy University<span>Nov 2022 to May 2026</span></div></div>`],
+      <dt>AI and LLM</dt><dd>Claude, OpenAI GPT, Google Gemini, Ollama, LangChain, LangGraph, CrewAI, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), vector search, prompt engineering, tool calling, structured outputs, multi-agent systems, intent routing, human-in-the-loop, Vapi, ElevenLabs, Whisper</dd>
+      <dt>Full Stack and Data</dt><dd>FastAPI, Node.js, Next.js, React, React Native, TailwindCSS, PostgreSQL, Supabase, pgvector, Qdrant, Redis, MongoDB, Prisma, REST APIs, GraphQL, webhooks</dd>
+      <dt>Automation and DevOps</dt><dd>n8n, Make, Zapier, Twilio, Stripe, GoHighLevel, Docker, Git, GitHub Actions, CI/CD, Vercel, AWS, Azure, Playwright, Agile, Jira</dd></dl>`],
+  ['Education', `<div class="rjob"><div class="rjob-h"><b>B.Tech, Information and Communication Technology</b> | Pandit Deendayal Energy University | CPI 8.89/10<span>Nov 2022 to May 2026</span></div></div>`],
   ['Certifications and achievements', `<ul class="rproj">
-      <li><b>Certifications:</b> Oracle Cloud Infrastructure Generative AI Professional · Oracle Cloud Infrastructure Data Science Professional (<a href="credentials.html">view all</a>)</li>
-      <li><b>Courses, programs and awards:</b> IBM Machine Learning (Honors) · Google Advanced Generative AI · Microsoft Power BI Data Analyst · McKinsey Forward Program · PMI Project Management · Top 1% in PepsiCo Sales Star (35,000+ applicants)</li></ul>`],
+      <li>Oracle Cloud Infrastructure (OCI) Generative AI Professional, OCI Data Science Professional, IBM Machine Learning (Honours), Google Advanced Generative AI, McKinsey Forward Program, PMI Project Management (<a href="credentials.html">view all</a>)</li>
+      <li>Top 1% of 35,000+ applicants in PepsiCo Sales Star</li>
+      <li>Microsoft Power BI Data Analyst</li></ul>`],
 ];
 const resume = () => layout({
   title: 'Resume · Stuti Gohil', active: 'resume', desc: 'Resume of Stuti Gohil, AI Engineer: LLM agents, RAG and workflow automation, full-stack in Python and TypeScript. Open to full-time roles.',
   body: `<section class="phero"><div class="wrap">
   <div class="crumbs"><a href="index.html">Home</a> / Resume</div><span class="eyebrow">Resume</span>
   <h1 class="h-xl split" style="margin-top:20px">Stuti Gohil</h1>
-  <p class="lede rv resume-headline" style="margin-top:20px">AI Engineer | LLM Agents, RAG and Workflow Automation | Full-Stack (Python, TypeScript)</p>
-  <p class="resume-contact rv">Gandhinagar, India (open to relocate: Bangalore, Mumbai) · Notice period: 15 days · ${PHONE} · <a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="https://linkedin.com/in/stuti-gohil" target="_blank" rel="noopener">linkedin.com/in/stuti-gohil</a> · <a href="https://github.com/Stuti-1908" target="_blank" rel="noopener">github.com/Stuti-1908</a></p>
+  <p class="lede rv resume-headline" style="margin-top:20px">AI Engineer</p>
+  <p class="resume-contact rv">Gandhinagar, India (open to relocate: Mumbai, Pune, Bengaluru) · Notice period: 15 days · ${PHONE} · <a href="mailto:${EMAIL}">${EMAIL}</a><br><a href="https://linkedin.com/in/stuti-gohil" target="_blank" rel="noopener">linkedin.com/in/stuti-gohil</a> · <a href="https://github.com/Stuti-1908" target="_blank" rel="noopener">github.com/Stuti-1908</a></p>
   <div class="btns rv" style="margin-top:28px"><a class="btn btn-gold" href="${RESUME_PDF}" download>Download PDF <span class="arr">↓</span></a><a class="btn btn-ghost" href="${RESUME_PDF}" target="_blank" rel="noopener">Open full screen ↗</a><a class="btn btn-ghost" href="contact.html">Contact me</a></div>
   <div class="resume-doc rv">
 ${RESUME.map(([h, items]) => `    <section><h2>${h}</h2>${items}</section>`).join('\n')}
