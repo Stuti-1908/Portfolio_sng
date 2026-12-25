@@ -71,9 +71,6 @@ h1 span:nth-child(2){animation-delay:.08s}h1 span:nth-child(3){animation-delay:.
 .grid .slip b.chore,.grid .slip .open{display:none}
 .grid .slip .done{display:block;font-size:17px;font-weight:800;text-transform:uppercase;font-stretch:75%;line-height:1;margin-top:6px}
 .grid .slip s{display:block;font-size:13px;font-weight:500;font-stretch:100%;opacity:.65;margin-top:6px;line-height:1.25}
-.orb{position:absolute;z-index:4;width:120px;height:120px;margin:-60px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:34px;font-stretch:75%;scale:0;pointer-events:none;box-shadow:0 0 0 0 var(--lime)}
-.orb.on{animation:orb 2.1s ease forwards}
-@keyframes orb{8%{scale:1.15}15%{scale:1;box-shadow:0 0 0 0 #c9ff3daa}50%{box-shadow:0 0 0 46px #c9ff3d00;rotate:10deg}85%{scale:1}to{scale:0}}
 .scrollcue{position:relative;z-index:3;margin:auto auto 14px;text-align:center}
 .hero:not(.cleared) .scrollcue{display:none}
 
@@ -173,7 +170,7 @@ h3{font-size:clamp(56px,8vw,108px);margin-bottom:18px}
 
 /* more */
 .more{position:relative;background:var(--cream);color:var(--ink);padding:90px 0;border-radius:28px 28px 0 0}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
 .card{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:.2s}
 .card:hover{translate:-3px -3px;box-shadow:10px 10px 0 var(--orange)}
 .card h4{font-size:30px}
@@ -201,16 +198,6 @@ textarea{width:100%;min-height:140px;border-radius:16px;border:2px solid var(--i
 .end .btn.alt{background:none;color:var(--ink)}
 .foot{margin-top:60px;border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600;font-size:14px}
 
-/* quick view */
-.quick{position:fixed;inset:0;z-index:80;background:#000a;display:flex;justify-content:flex-end}
-.quick[hidden]{display:none}
-.sheet{width:min(520px,100%);height:100%;overflow:auto;background:var(--cream);color:var(--ink);padding:22px;animation:slide .3s ease}
-@keyframes slide{from{translate:100%}}
-.sheet h2{font-size:52px;margin:14px 0 8px}
-.sheet h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;margin:20px 0 8px;opacity:.6}
-.sheet li{list-style:none;border-top:1px solid #0002;padding:8px 0}
-.sheet .btn{margin:0 6px 8px 0}
-
 @media (min-width:1000px) and (min-height:700px){
 .stage .slip{width:236px;min-height:100px;padding:13px 16px}
 .stage .slip b{font-size:22px}
@@ -233,6 +220,7 @@ h1{font-size:min(15.5vw,24vh)}
 .grid{grid-template-columns:repeat(2,1fr)}
 }
 .only-s{display:none}
+@media (min-width:601px) and (max-width:900px){.cards .card:last-child{grid-column:1/-1}}
 @media (max-width:600px){
 .only-s{display:inline}
 .hud{gap:4px}
@@ -254,11 +242,20 @@ h1{font-size:25vw}
 .ch{padding:70px 0 50px}
 .hint{font-size:10px}
 }
-/* phones, tablets and short screens: chapters scroll normally, so none can cover another's buttons */
-@media (max-width:900px),(max-height:700px){.ch{position:relative;top:0;min-height:0}}
 @media (max-width:600px){.row em{font-size:22px}}
 @media (max-width:360px){.hud{inset:8px 6px auto;gap:3px}.hud .right{gap:3px}.hud .pill{padding:8px 7px}.meter{display:none}}
 @media (max-width:400px){.node{font-size:9.5px;padding:4px 6px}}
+.brand .role{opacity:.75}
+.brand .role:before{content:"· "}
+.links-top,.menu .t-l{display:none}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.menu>div{position:absolute;right:0;top:calc(100% + 6px);display:grid;min-width:190px;background:var(--ink);color:var(--cream);border:1px solid #ffffff2a;border-radius:16px;padding:6px;box-shadow:0 16px 34px #0007}
+.menu>div a{padding:12px 14px;border-radius:10px;font-family:var(--mono);font-size:13px;text-decoration:none}
+.menu>div a:hover{background:#ffffff1f}
+@media (min-width:1200px){.links-top{display:flex;gap:6px}.menu .t-s,.menu>div .dup{display:none}.menu .t-l{display:inline}}
+@media (max-width:600px){.hud .brand{flex-direction:column;align-items:flex-start;gap:0;line-height:1.15;padding-top:5px;padding-bottom:5px}.brand .role{font-size:7.5px;letter-spacing:0}.brand .role:before{content:""}}
 @media (prefers-reduced-motion:reduce){
 *{animation:none!important;transition:none!important}
 html{scroll-behavior:auto}
@@ -274,12 +271,13 @@ html{scroll-behavior:auto}
 </head>
 <body>
 
-<nav class="hud" aria-label="Page">
-  <a class="pill" href="#top"><b>STUTI</b><span class="hide-s">GOHIL · AI ENGINEER</span></a>
+<nav class="hud" aria-label="Site">
+  <a class="pill brand" href="#top"><b>STUTI<span class="hide-s"> GOHIL</span></b><span class="role">AI SOLUTIONS PARTNER</span></a>
   <span class="pill" title="Projects you have opened"><span class="meter"><i id="mbar"></i></span><span id="mtxt">0/14</span></span>
   <span class="right">
-    <a class="pill" href="#work">Work</a>
-    <button class="pill" id="quickOpen">20<span class="hide-s">-sec view</span><span class="only-s">s</span></button>
+    <span class="links-top"><a class="pill" href="#work">Work</a><a class="pill" href="#resume">Resume</a><a class="pill" href="#credentials">Credentials</a><a class="pill" href="#consulting">Consulting</a><a class="pill" href="#contact">Contact</a></span>
+    <details class="menu" id="menu"><summary class="pill"><span class="t-s">Menu</span><span class="t-l">More</span> ▾</summary>
+      <div><a class="dup" href="#top">Home</a><a class="dup" href="#work">Work</a><a class="dup" href="#resume">Resume</a><a class="dup" href="#credentials">Credentials</a><a class="dup" href="#consulting">Consulting</a><a class="dup" href="#contact">Contact</a><a href="https://github.com/Stuti-1908" target="_blank" rel="noopener">GitHub ↗</a><a href="https://linkedin.com/in/stuti-gohil" target="_blank" rel="noopener">LinkedIn ↗</a></div></details>
     <a class="pill lime" href="#hire">Hire me</a>
   </span>
 </nav>
@@ -297,7 +295,7 @@ html{scroll-behavior:auto}
   <div class="stage" id="stage"></div>
   <div class="grid" id="grid"></div>
   <div class="scrollcue mono">Tap any job, or scroll ↓</div>
-  <div class="orb" id="orb">AI</div>
+  
 </header>
 
 <div class="tape" aria-hidden="true"><div id="tape"></div></div>
@@ -308,7 +306,7 @@ html{scroll-behavior:auto}
   <div style="margin-top:36px">
     <a class="row" href="#levelup"><strong data-n="5000" data-suf="+">5,000+</strong><p>users on launch day of the LevelUp Northeast registration portal, with zero data corruption.</p><em>→</em></a>
     <a class="row" href="#lobby"><strong data-n="80" data-suf="%">80%</strong><p>lighter media for Exotic Lobby members: 68 MB down to 14 MB.</p><em>→</em></a>
-    <a class="row" href="#heal"><strong data-n="40" data-pre="~" data-suf=" hrs">~40 hrs</strong><p>of QA time saved a week by a tool that repairs its own tests.</p><em>→</em></a>
+    <a class="row" href="#case-selvenza"><strong data-n="40" data-pre="~" data-suf=" hrs">~40 hrs</strong><p>of QA time saved a week by a tool that repairs its own tests.</p><em>→</em></a>
     <a class="row" href="#inbox"><strong data-n="360" data-suf="+">360+</strong><p>automated tests run in CI behind YourInboxHero.</p><em>→</em></a>
     <a class="row" href="#agents"><strong>0</strong><p>data sent to public AI by a film director's 11-agent system.</p><em>→</em></a>
   </div>
@@ -389,26 +387,12 @@ html{scroll-behavior:auto}
  </div>
 </section>
 
-<span class="anchor" id="heal"></span>
-<section class="ch c6" data-t="6" data-slug="selvenza">
- <div class="wrap cols">
-  <div>
-    <div class="ticket"><span class="tag fill"><span>Ticket 06 · cleared</span></span><span class="tag">Delivered</span></div>
-    <p class="quote"><span class="mono">The headache</span><br>We changed one button and the tests broke.</p>
-    <h3 class="disp">Selvenza</h3>
-    <p class="body">At Infosoft I built a tool that snapshots the page, compares it after each deployment, and updates the test cases for anything added, removed or changed. One command.</p>
-    <ul class="facts"><li>DOM diffing</li><li>GitHub Actions · Docker</li><li>About 40 QA hours saved a week</li></ul>
-    <div class="links"><a class="btn" href="#case-selvenza"><span>Full story →</span></a></div>
-  </div>
-  <div class="demo" data-demo="selvenza"></div>
- </div>
-</section>
-
 <section class="more" id="more">
   <div class="wrap">
-    <p class="mono">Tickets 07 to 14</p>
+    <p class="mono">Tickets 06 to 14</p>
     <h2 class="disp">Also off<br>the plate</h2>
     <div class="cards">
+      <article class="card" id="selvenza" data-t="6"><span class="mono">06 · Delivered</span><div class="big">1 command</div><h4 class="disp">Selvenza</h4><p>Snapshots the page after each deployment and updates the tests that broke.</p><a href="#case-selvenza">Full story →</a></article>
       <article class="card" id="cfuh" data-t="7"><span class="mono">07 · Live</span><div class="big">2 logins</div><h4 class="disp">CFUH Connect</h4><p>A home care agency portal: visits, clock-in, timesheets, procedures and forms.</p><a href="#case-cfuh">Full story →</a></article>
       <article class="card" id="cleaning" data-t="8"><span class="mono">08 · Built</span><div class="big">1 winner</div><h4 class="disp">Cleaning Admin</h4><p>A three-role job marketplace with live feeds. First contractor to accept wins.</p><a href="#case-cleaning-admin">Full story →</a></article>
       <article class="card" id="timesheet" data-t="9"><span class="mono">09 · Client project</span><div class="big">In → Out</div><h4 class="disp">Digital Timesheet</h4><p>Clock-in and clock-out for home care visits, with approved corrections before payroll.</p><a href="#case-timesheet">Full story →</a></article>
@@ -453,35 +437,12 @@ html{scroll-behavior:auto}
       <span>B.Tech ICT, Pandit Deendayal Energy University, CPI 8.89</span>
       <span>Oracle Cloud certified: Generative AI and Data Science</span>
       <span>Top 1% of 35,000+, PepsiCo Sales Star</span>
-      <a href="#resume">Resume</a>
-      <a href="#credentials">All credentials</a>
-      <a href="#work">All work</a>
-      <a href="#consulting">Consulting</a>
-      <a href="#contact">Contact</a>
-      <a href="https://github.com/Stuti-1908" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/stuti-gohil" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </section>
 </main>
 <div id="page" hidden></div>
 <div class="curtain" id="curtain" aria-hidden="true"></div>
-
-<div class="quick" id="quick" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="Twenty second summary">
-    <button class="pill" id="quickClose">Close ✕</button>
-    <h2 class="disp">Stuti Gohil</h2>
-    <p><b>AI Engineer.</b> LLM agents, RAG, voice agents and workflow automation, shipped full stack. Gandhinagar, India; open to relocating to Mumbai, Pune or Bengaluru, or remote. Notice period 15 days.</p>
-    <h4>Proof</h4>
-    <ul><li>Portal with 5,000+ users on launch day, zero data corruption</li><li>Only developer of Exotic Lobby: iOS, Android, web, admin</li><li>11-agent local AI system for a film director</li><li>YourInboxHero: live SaaS with 360+ tests</li><li>DocuChase AI: parsed 260 Word checklists into 1,501 items</li><li>CFUH Connect: live portal for a home care agency</li><li>Cleaning Admin: job marketplace with live feeds on Next.js 15</li><li>Selvenza: 40+ QA hours saved per release</li></ul>
-    <h4>Stack</h4>
-    <p>Python, TypeScript, FastAPI, Next.js, React Native, PostgreSQL, Supabase, pgvector, Qdrant, n8n, Vapi, Claude, GPT, Gemini.</p>
-    <h4>Next step</h4>
-    <a class="btn" href="#resume"><span>Resume →</span></a>
-    <a class="btn" href="https://cal.com/stuti-sg19" target="_blank" rel="noopener"><span>Book a call ↗</span></a>
-    <p style="margin-top:8px">sng19.work@gmail.com</p>
-  </div>
-</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script>
@@ -498,7 +459,7 @@ const JOBS=[
  ['Write down how we onboard','SOPBot','sop'],
  ["This script can't touch public AI",'Private AI OS','agents'],
  ['Brief me before my day starts','Relentless','coach'],
- ['The UI changed, tests broke','Selvenza','heal'],
+ ['The UI changed, tests broke','Selvenza','#case-selvenza'],
  ['Where is today\'s care visit?','CFUH Connect','#case-cfuh'],
  ['Three people took one job','Cleaning Admin','#case-cleaning-admin'],
  ['Add up the hours for payroll','Digital Timesheet','#case-timesheet'],
@@ -556,8 +517,7 @@ async function clearPlate(){
   const hr=hero.getBoundingClientRect(),gr=go.getBoundingClientRect();
   hero.style.setProperty('--cx',(gr.left+gr.width/2-hr.left)+'px');hero.style.setProperty('--cy',(gr.top+gr.height/2-hr.top)+'px');
   const before=slips.map(s=>{const r=s.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}});
-  const orb=$('orb'),orbY=Math.min(innerHeight*.6,gr.top-hr.top+150);
-  orb.style.left='50%';orb.style.top=orbY+'px';if(!calm)orb.classList.add('on');
+  const swirlY=Math.min(innerHeight*.6,gr.top-hr.top+150);
   hero.classList.add('cleared');hero.style.minHeight='';
   $('h1').innerHTML='<span>Plate</span> <span>cleared.</span>';
   $('lede').textContent='Fourteen projects. Pick the headache that sounds like yours.';
@@ -565,8 +525,8 @@ async function clearPlate(){
   $('hint').textContent='';go.textContent='See the receipts ↓';
   slips.forEach(s=>{s.style.transform='';s.tabIndex=0;grid.append(s);});
   if(!calm){
-    const o=orb.getBoundingClientRect(),h2=hero.getBoundingClientRect();
-    const ox=h2.left+h2.width/2,oy=h2.top+orbY;
+    const h2=hero.getBoundingClientRect();
+    const ox=h2.left+h2.width/2,oy=h2.top+swirlY;
     slips.forEach((s,i)=>{const r=s.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
       s.animate([
         {transform:`translate(${before[i].x-cx}px,${before[i].y-cy}px) rotate(${(i%2?1:-1)*8}deg)`,opacity:1,offset:0},
@@ -587,8 +547,8 @@ const see=t=>{seen.add(t);const n=JOBS.length;$('mbar').style.width=seen.size/n*
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)see(e.target.dataset.t)}),{rootMargin:'-45% 0px -45% 0px'});
 $$('[data-t]').forEach(e=>io.observe(e));
 
-/* a chapter only stacks when all of it fits on screen, so nothing can cover its buttons early */
-const stick=()=>$$('.ch').forEach(c=>{c.style.position=c.offsetHeight>innerHeight+1?'relative':''});
+/* tall chapters scroll fully before the next one slides over them */
+const stick=()=>$$('.ch').forEach(c=>c.style.setProperty('--t',Math.min(0,innerHeight-c.offsetHeight)+'px'));
 addEventListener('resize',stick);addEventListener('load',stick);stick();
 /* demos grow when played with, so measure again whenever a chapter changes height */
 if(window.ResizeObserver){const ro=new ResizeObserver(stick);$$('.ch').forEach(c=>ro.observe(c))}
@@ -621,12 +581,9 @@ $('chore').addEventListener('input',()=>{const v=$('chore').value.trim();$('your
 $('copy').onclick=()=>{const fail=()=>$('copied').textContent='Select and copy: sng19.work@gmail.com';
   try{navigator.clipboard.writeText('sng19.work@gmail.com').then(()=>$('copied').textContent='Copied: sng19.work@gmail.com',fail)}catch(e){fail()}};
 
-/* 20-second view */
-const q=$('quick');let back;
-const close=()=>{q.hidden=true;document.body.style.overflow='';back&&back.focus()};
-$('quickOpen').onclick=()=>{back=$('quickOpen');q.hidden=false;document.body.style.overflow='hidden';$('quickClose').focus()};
-$('quickClose').onclick=close;addEventListener('hashchange',()=>{if(!q.hidden)close()});q.onclick=e=>{if(e.target===q)close()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!q.hidden)close()});
+const menu=$('menu');
+addEventListener('click',e=>{if(menu.open&&(!menu.contains(e.target)||e.target.closest('a')))menu.open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false});
 
 window.home={see,
   show(){visible=true;document.fonts.ready.then(()=>setTimeout(()=>{if(!visible)return;stick();if(!piled){piled=true;pile()}else if(!cleared&&tickFn){cancelAnimationFrame(raf);raf=requestAnimationFrame(tickFn)}},80))},

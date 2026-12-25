@@ -12,7 +12,7 @@ const num=n=>String(n).padStart(2,'0');
 const ext='target="_blank" rel="noopener"';
 let moved=null,io=null,timers=[];
 
-const foot=()=>`<footer class="sfoot"><div class="wrap"><a href="#top">Home</a><a href="#work">All tickets</a><a href="#resume">Resume</a><a href="#credentials">Credentials</a><a href="#consulting">Consulting</a><a href="#contact">Contact</a><a href="https://github.com/Stuti-1908" ${ext}>GitHub</a><a href="https://linkedin.com/in/stuti-gohil" ${ext}>LinkedIn</a></div></footer>`;
+const foot=()=>''; /* page links live in the top bar */
 const hero=(bg,fg,kicker,title,one,extra='')=>`<header class="phero" style="--bg:${bg};--fg:${fg}"><div class="wrap">${kicker}<h1 class="disp fit">${title.split(' ').map((w,i)=>`<span style="animation-delay:${i*70}ms">${esc(w)}</span>`).join(' ')}</h1>${one?`<p class="one">${esc(one)}</p>`:''}${extra}</div></header>`;
 
 /* demos for projects without one on the home page live in demos.js */
