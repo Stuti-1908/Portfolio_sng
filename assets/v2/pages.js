@@ -145,7 +145,7 @@ async function route(first){
   const swap=()=>{
     leave();
     if(r){window.home.hide();top_.hidden=true;page.hidden=false;const t=r.draw();document.title=t+' · Stuti Gohil';jumpTo(0);fit();document.fonts.ready.then(fit);shown=h;}
-    else{const back=shown!==null;page.hidden=true;page.innerHTML='';top_.hidden=false;shown=null;document.title='Stuti Gohil · Clear my plate';window.home.show();
+    else{const back=shown!==null;page.hidden=true;page.innerHTML='';top_.hidden=false;shown=null;document.title='Stuti Gohil · AI Engineer';window.home.show();
       if(h&&h!=='top'){const t=$(h);if(t&&(back||first===true))jumpTo(t.getBoundingClientRect().top+scrollY);}else if(back||h==='top')jumpTo(0);}
   };
   const changing=r||shown!==null;
