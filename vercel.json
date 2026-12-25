@@ -1,8 +1,89 @@
 {
   "functions": {
-    "api/ask.js": { "maxDuration": 30 }
+    "api/ask.js": {
+      "maxDuration": 30
+    }
   },
   "redirects": [
-    { "source": "/work/goecoach.html", "destination": "/work/relentless.html", "permanent": true }
+    {
+      "source": "/work/sopbot.html",
+      "destination": "/#case-sopbot",
+      "permanent": false
+    },
+    {
+      "source": "/work/exotic-lobby.html",
+      "destination": "/#case-exotic-lobby",
+      "permanent": false
+    },
+    {
+      "source": "/work/yourinboxhero.html",
+      "destination": "/#case-yourinboxhero",
+      "permanent": false
+    },
+    {
+      "source": "/work/a-square-merch.html",
+      "destination": "/#case-a-square-merch",
+      "permanent": false
+    },
+    {
+      "source": "/work/agent-os.html",
+      "destination": "/#case-agent-os",
+      "permanent": false
+    },
+    {
+      "source": "/work/relentless.html",
+      "destination": "/#case-relentless",
+      "permanent": false
+    },
+    {
+      "source": "/work/levelup.html",
+      "destination": "/#case-levelup",
+      "permanent": false
+    },
+    {
+      "source": "/work/selvenza.html",
+      "destination": "/#case-selvenza",
+      "permanent": false
+    },
+    {
+      "source": "/work/voice-agent.html",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/work/welfare-hr.html",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/work.html",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/resume.html",
+      "destination": "/#resume",
+      "permanent": false
+    },
+    {
+      "source": "/credentials.html",
+      "destination": "/#credentials",
+      "permanent": false
+    },
+    {
+      "source": "/consulting.html",
+      "destination": "/#consulting",
+      "permanent": false
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/#contact",
+      "permanent": false
+    },
+    {
+      "source": "/work/goecoach.html",
+      "destination": "/#case-relentless",
+      "permanent": false
+    }
   ]
 }
