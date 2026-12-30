@@ -279,7 +279,7 @@ D.levelup=root=>{
 
 /* ---------- A Square Merch ---------- */
 D['a-square-merch']=root=>{
-  const V=[['assets/v2/img/asquare.jpg','A Square Merch 3D product catalogue','3D catalogue'],['assets/v2/img/studio.jpg','A Square Merch design studio','Design studio']];
+  const V=[['assets/v2/img/asquare.jpg','A Square Merch products page with a name-on-a-tee preview','Name on a tee'],['assets/v2/img/studio.jpg','A Square Merch three-step quote form','Quote form']];
   root.innerHTML=win('A Square Merch',`
     <div class="d-tabs">${V.map((v,i)=>`<button type="button" data-v="${i}" aria-pressed="${!i}">${v[2]}</button>`).join('')}</div>
     <img class="d-img" src="${V[0][0]}" alt="${V[0][1]}">`,{note:'Real screenshots'});

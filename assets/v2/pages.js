@@ -56,7 +56,7 @@ function caseView(p){
 /* ---------- work ---------- */
 function workView(){
   const F=[['all','All'],['agents','AI agents'],['rag','RAG & LLM'],['product','Apps & platforms'],['auto','Automation'],['consult','Consulting']];
-  page.innerHTML=hero('#ff4d1c','#120f0d','<a class="back" href="#top">← Home</a>',`${PROJ.length} tickets. All cleared.`,'Employer, client and self-initiated work. Pick the headache that sounds like yours.')+
+  page.innerHTML=hero('#ff4d1c','#120f0d','<a class="back" href="#top">← Home</a>',`${PROJ.length} tickets. All cleared.`,'Employer, client and my own work. Pick the headache that sounds like yours.')+
    `<div class="wrap"><div class="filters">${F.map((f,i)=>`<button type="button" data-f="${f[0]}" aria-pressed="${!i}">${f[1]}</button>`).join('')}</div><div class="tix" id="tix"></div></div>`+foot();
   const draw=f=>{$('tix').innerHTML=PROJ.filter(p=>f==='all'||p.tags.split(' ').includes(f)).map((p,i)=>`<a class="tk" href="#case-${p.slug}" style="--bg:${p.bg};--fg:${p.fg};animation-delay:${i*45}ms"><span class="mono"><span>Ticket ${num(p.n)}</span><span>${esc(p.status)}</span></span><p>${esc(p.headache)}</p><b class="disp">${esc(p.title)}</b><span class="mono">Open →</span></a>`).join('');};
   page.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{page.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)});
@@ -70,6 +70,7 @@ function resumeView(){
    `<div class="links"><a class="btn" style="--bg:#c9ff3d" href="assets/Stuti_Gohil_AI_Engineer.pdf" ${ext}><span>Open the PDF ↗</span></a><a class="btn" style="--bg:#c9ff3d" href="#contact"><span>Contact me</span></a></div>`)+
   `<section class="sec"><div class="wrap"><h2 class="disp">Experience</h2>`+
   J('Dec 2026 – now','Freelance Full Stack &amp; AI Developer','Life coaching client, remote',['AI app on Next.js and Supabase.'])+
+  J('Dec 2026 – now','Partner','A Square Merch, Mumbai',['B2B merchandising: custom apparel, uniforms and concert merch for artists, brands, events, cafés and hotels, including private label.','Built and launched the new website, asquaremerch.com.'])+
   J('May 2026 – now','AI Developer','Digital Dada Consulting, New York (remote)',['Relentless: SMS-first AI executive coaching on n8n, Claude and Twilio, with a 0 to 100 scoring engine in Node.js covered by 51 tests.','DocuChase AI: escalating chase for missing tax documents; 260 Word checklists parsed into 1,501 items.','Cleaning Admin: three-role job marketplace on Next.js 15 where the first contractor to accept a job wins.'])+
   J('Apr 2026 – now','Lead Application Developer','Exotic Lobby, Dubai (remote)',['Sole developer of the iOS and Android app, public website and admin platform for a private hypercar network.','Live location, convoy chat, maps and events; media payload cut by 80% (68 MB to 14 MB).'])+
   J('Mar – Aug 2026','AI Consultant &amp; Trainer','Private clients, Europe and Dubai',['Local-first multi-agent system for a film director: 1 orchestrator and 10 agents on n8n, Docker and Ollama; trained the client to run it.'])+
