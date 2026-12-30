@@ -279,12 +279,7 @@ D.levelup=root=>{
 
 /* ---------- A Square Merch ---------- */
 D['a-square-merch']=root=>{
-  const V=[['assets/v2/img/asquare.jpg','A Square Merch products page with a name-on-a-tee preview','Name on a tee'],['assets/v2/img/studio.jpg','A Square Merch three-step quote form','Quote form']];
-  root.innerHTML=win('A Square Merch',`
-    <div class="d-tabs">${V.map((v,i)=>`<button type="button" data-v="${i}" aria-pressed="${!i}">${v[2]}</button>`).join('')}</div>
-    <img class="d-img" src="${V[0][0]}" alt="${V[0][1]}">`,{note:'Real screenshots'});
-  const {q,all}=tools(root);
-  all('[data-v]').forEach(b=>b.onclick=()=>{const v=V[+b.dataset.v];all('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));q('img').src=v[0];q('img').alt=v[1]});
+  root.innerHTML=win('A Square Merch','<img class="d-img" src="assets/v2/img/customise.jpg" alt="A Square Merch customise studio with a tee being designed">',{note:'Real screenshot'});
 };
 
 window.DEMOS=D;
